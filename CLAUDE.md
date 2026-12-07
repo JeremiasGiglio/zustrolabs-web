@@ -21,7 +21,7 @@ Desde ZL-192 (auditoría del 27/11/2026) la landing gira alrededor del **asisten
   1. el asistente (6 puntos, «Pedinos una demo»; capturas `asis-*.webp`);
   2. «Una app para el dueño» (5 puntos; `app-dueno-*.webp`);
   3. Radar, gratis, con video de 60 s;
-  4. **Kuna**, gratis (`kuna-*.webp`).
+  4. **Kuna**, gratis, con su video (`promo-kuna-v2`, ZL-200: dice Kuna y kuna.zustrolabs.com).
   
   Los dos primeros usan datos ficticios y lo dicen.
 - **«A medida»** (`#servicios`): tres tarjetas compactas (sitio, app, revisar lo que ya tenés), con el formato «El problema / Lo que hacemos», y el promo de 85 s.

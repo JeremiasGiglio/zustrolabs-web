@@ -107,7 +107,9 @@ for (const p of PAGINAS) {
         await expect(casos.nth(0).locator('.feats li')).toHaveCount(6);
         await expect(casos.nth(1).locator('.feats li')).toHaveCount(5);
         for (const i of [0, 1]) await expect(casos.nth(i).locator('.links a')).toHaveAttribute('href', /^#(contacto|contact|kontakt)$/);
-        for (const i of [0, 1, 3]) await expect(casos.nth(i).locator('.phone img')).toHaveCount(3);
+        for (const i of [0, 1]) await expect(casos.nth(i).locator('.phone img')).toHaveCount(3);
+        // Kuna muestra su video (ZL-200), en el idioma de la página, con el nombre Kuna y el link kuna.zustrolabs.com
+        await expect(casos.nth(3).locator(`video[poster="/assets/video/${p.lang}/promo-kuna-v2.jpg"] source[src="/assets/video/${p.lang}/promo-kuna-v2.mp4"]`)).toHaveCount(1);
         await expect(casos.nth(2).locator('a[href="https://radar.zustrolabs.com"]')).toHaveCount(1);
         await expect(casos.nth(2).locator('video[poster="/assets/radar-home.jpg"]')).toHaveCount(1);
         // El Radar suma fichas todas las semanas: la tarjeta no fija cuántas tiene (quedaría vieja).
@@ -127,7 +129,7 @@ for (const p of PAGINAS) {
         await page.goto(p.url);
         const dir = `/assets/video/${p.lang}/`;
         const videos = page.locator('video');
-        await expect(videos).toHaveCount(2); // el promo de Zustro y el del Radar (ZL-192 sacó los demos viejos)
+        await expect(videos).toHaveCount(3); // el promo de Zustro, el del Radar y el de Kuna (ZL-200)
         const segundos = { es: /segundos/, en: /seconds/, hr: /sekund/ }[p.lang];
         for (const v of await videos.all()) {
           expect(await v.getAttribute('autoplay')).toBeNull();
@@ -137,7 +139,7 @@ for (const p of PAGINAS) {
         const srcs = await page.locator('video source').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
         const tracks = await page.locator('video track').evaluateAll((els) => els.map((e) => ({ src: e.getAttribute('src'), lang: e.getAttribute('srclang'), def: e.hasAttribute('default'), kind: e.getAttribute('kind') })));
         const posters = await page.locator('video').evaluateAll((els) => els.map((e) => e.getAttribute('poster')));
-        expect(tracks).toHaveLength(2);
+        expect(tracks).toHaveLength(3);
         // los promos ya traen los subtítulos en la imagen: el .vtt queda disponible (lectores de pantalla, botón CC) pero apagado, para no verlos dos veces
         for (const t of tracks) expect(t).toMatchObject({ lang: p.lang, def: false, kind: 'subtitles' });
         for (const src of [...srcs, ...tracks.map((t) => t.src)]) expect(src.startsWith(dir), src).toBe(true);
