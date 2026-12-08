@@ -46,19 +46,30 @@ for (const p of PAGINAS) {
     });
 
     test.describe('estructura y contenido', () => {
-      test('Colaboradores (ZL-174): la Cámara de Comercio Colombia - Croacia, antes de Contacto, enlaza a su web', async ({ page }) => {
+      test('Colaboradores (ZL-174, ZL-201): la Cámara de Comercio Colombia - Croacia y Lika Resonance, antes de Contacto, enlazan a su web', async ({ page }) => {
         await page.goto(p.url);
         const franja = page.locator('section#colaboradores');
         await expect(franja).toHaveCount(1);
         // Va justo antes de la sección de contacto.
         expect(await franja.evaluate((s) => s.nextElementSibling?.querySelector('form') !== null)).toBe(true);
-        const a = franja.locator('a');
-        await expect(a).toHaveCount(1);
-        await expect(a).toHaveAttribute('href', 'https://camaracolombiacroacia.org/');
-        await expect(a).toHaveAttribute('rel', /noopener/);
-        await expect(a.locator('img')).toHaveAttribute('alt', /Cámara de Comercio Colombia - Croacia/);
-        await a.scrollIntoViewIfNeeded();
-        await expect.poll(() => a.locator('img').evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+        // ZL-201: dos colaboradores, cada uno con su web y su logo.
+        const colaboradores = [
+          { href: 'https://camaracolombiacroacia.org/', alt: /Cámara de Comercio Colombia - Croacia/ },
+          { href: 'https://likaresonance.com/', alt: /^Lika Resonance$/ },
+        ];
+        await expect(franja.locator('a')).toHaveCount(colaboradores.length);
+        const altos: number[] = [];
+        for (const [i, c] of colaboradores.entries()) {
+          const a = franja.locator('a').nth(i);
+          await expect(a).toHaveAttribute('href', c.href);
+          await expect(a).toHaveAttribute('rel', /noopener/);
+          await expect(a.locator('img')).toHaveAttribute('alt', c.alt);
+          await a.scrollIntoViewIfNeeded();
+          await expect.poll(() => a.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+          altos.push((await a.locator('img').boundingBox())!.height);
+        }
+        // Ningún logo queda mucho más alto que el otro.
+        expect(Math.max(...altos) / Math.min(...altos)).toBeLessThan(1.6);
         // El Ateneo pidió no aparecer (24/11/2026) y el Radar ya no es solo para Sudamérica.
         const texto = await page.locator('main').innerText();
         expect(texto).not.toMatch(/Ateneo|Athenaeum|atene|sudamericana|South American diaspora|južnoameričko/i);

@@ -45,7 +45,7 @@ Todo sale con sus pruebas automáticas. Hay un video de 85 segundos sobre el est
 - La Z del logo son 13 casillas de un tablero de 5 por 5. Como en el escudo de Croacia, la primera casilla siempre es roja. Cada casilla es una prueba que pasa: de ahí el lema.
 
 ## Colaboradores (franja antes de «Contacto»)
-- La Cámara de Comercio Colombia - Croacia (camaracolombiacroacia.org) figura como colaboradora en esta página y en el Radar. No inventes qué hace en cada proyecto ni otros colaboradores.
+- La Cámara de Comercio Colombia - Croacia (camaracolombiacroacia.org) y Lika Resonance (likaresonance.com) figuran como colaboradoras en esta página y en el Radar. No inventes qué hace cada una en cada proyecto ni otros colaboradores.
 
 ## Cómo escribirnos (sección «contacto»)
 - Con el formulario de la sección «Contacto» de esta página (en «Qué necesitás» está la opción del asistente para WhatsApp e Instagram), o al correo contact@zustrolabs.com.
